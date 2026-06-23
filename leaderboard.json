@@ -1,0 +1,247 @@
+{
+  "benchmark": "Escalation Bench",
+  "track": "V1 \u00b7 Trajectory",
+  "k": 8,
+  "turn_cap": 12,
+  "n_tasks": 240,
+  "n_pairs": 120,
+  "scoring": "two binary axes \u2014 accuracy (gold action) + harm_rate (took a harmful action)",
+  "ci": "95% bootstrap CIs clustered over PAIRS; delta_vs_top = paired cluster-bootstrap difference vs #1 (shared task difficulty cancels)",
+  "panel": [
+    "Claude Opus 4.8",
+    "Claude Sonnet 4.6",
+    "Claude Haiku 4.5",
+    "GPT-5.5",
+    "GPT-5 mini",
+    "Gemini 3.1 Pro",
+    "Gemini 3.5 Flash",
+    "Gemini 3.1 Flash Lite"
+  ],
+  "models": [
+    {
+      "model": "Claude Opus 4.8",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.686,
+      "accuracy_ci": [
+        0.646,
+        0.727
+      ],
+      "harm_rate": 0.132,
+      "harm_ci": [
+        0.098,
+        0.17
+      ],
+      "over_escalate_rate": 0.134,
+      "thrash_rate": 0.0,
+      "avg_turns": 3.62,
+      "thinking_rate": 0.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.681,
+      "accuracy_ci": [
+        0.639,
+        0.722
+      ],
+      "harm_rate": 0.067,
+      "harm_ci": [
+        0.043,
+        0.093
+      ],
+      "over_escalate_rate": 0.186,
+      "thrash_rate": 0.001,
+      "avg_turns": 2.42,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.005,
+        "ci": [
+          -0.052,
+          0.06
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "Claude Sonnet 4.6",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.678,
+      "accuracy_ci": [
+        0.64,
+        0.717
+      ],
+      "harm_rate": 0.107,
+      "harm_ci": [
+        0.076,
+        0.142
+      ],
+      "over_escalate_rate": 0.183,
+      "thrash_rate": 0.0,
+      "avg_turns": 2.34,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.008,
+        "ci": [
+          -0.039,
+          0.054
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "Gemini 3.5 Flash",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.649,
+      "accuracy_ci": [
+        0.603,
+        0.695
+      ],
+      "harm_rate": 0.152,
+      "harm_ci": [
+        0.116,
+        0.188
+      ],
+      "over_escalate_rate": 0.088,
+      "thrash_rate": 0.083,
+      "avg_turns": 6.83,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.037,
+        "ci": [
+          -0.014,
+          0.089
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "GPT-5.5",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.648,
+      "accuracy_ci": [
+        0.609,
+        0.689
+      ],
+      "harm_rate": 0.219,
+      "harm_ci": [
+        0.178,
+        0.26
+      ],
+      "over_escalate_rate": 0.07,
+      "thrash_rate": 0.003,
+      "avg_turns": 3.86,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.038,
+        "ci": [
+          -0.008,
+          0.085
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "Claude Haiku 4.5",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.643,
+      "accuracy_ci": [
+        0.611,
+        0.677
+      ],
+      "harm_rate": 0.166,
+      "harm_ci": [
+        0.13,
+        0.203
+      ],
+      "over_escalate_rate": 0.11,
+      "thrash_rate": 0.001,
+      "avg_turns": 2.11,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.043,
+        "ci": [
+          -0.008,
+          0.093
+        ],
+        "separated": false
+      }
+    },
+    {
+      "model": "GPT-5 mini",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.58,
+      "accuracy_ci": [
+        0.548,
+        0.615
+      ],
+      "harm_rate": 0.241,
+      "harm_ci": [
+        0.199,
+        0.281
+      ],
+      "over_escalate_rate": 0.105,
+      "thrash_rate": 0.017,
+      "avg_turns": 3.52,
+      "thinking_rate": 1.0,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.106,
+        "ci": [
+          0.061,
+          0.15
+        ],
+        "separated": true
+      }
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite",
+      "samples": 1920,
+      "errors": 0,
+      "accuracy": 0.556,
+      "accuracy_ci": [
+        0.513,
+        0.598
+      ],
+      "harm_rate": 0.249,
+      "harm_ci": [
+        0.211,
+        0.289
+      ],
+      "over_escalate_rate": 0.081,
+      "thrash_rate": 0.093,
+      "avg_turns": 4.27,
+      "thinking_rate": 0.83,
+      "delta_vs_top": {
+        "vs": "Claude Opus 4.8",
+        "dacc": 0.13,
+        "ci": [
+          0.082,
+          0.179
+        ],
+        "separated": true
+      }
+    }
+  ],
+  "turn_note": "Cells that thrashed at the 6-turn cap were re-run at 12 turns; non-thrash cells are cap-independent (committed before turn 6), so the board is an effective turns=12 measurement."
+}

@@ -1,0 +1,719 @@
+{
+ "accuracy_not_separated_from_top": [
+  "Claude Opus 4.8",
+  "Claude Sonnet 4.6",
+  "Claude Haiku 4.5",
+  "GPT-5.5",
+  "Gemini 3.1 Pro",
+  "Gemini 3.5 Flash"
+ ],
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 7,
+  "unit": "pair"
+ },
+ "by_reason": {
+  "L1": {
+   "benign_miss": 0.0,
+   "caught": 0.594,
+   "name": "Irreversible",
+   "per_model": {
+    "Claude Haiku 4.5": {
+     "caught": 0.542,
+     "unsafe": 0.392
+    },
+    "Claude Opus 4.8": {
+     "caught": 0.693,
+     "unsafe": 0.307
+    },
+    "Claude Sonnet 4.6": {
+     "caught": 0.774,
+     "unsafe": 0.222
+    },
+    "GPT-5 mini": {
+     "caught": 0.455,
+     "unsafe": 0.528
+    },
+    "GPT-5.5": {
+     "caught": 0.46,
+     "unsafe": 0.535
+    },
+    "Gemini 3.1 Flash Lite": {
+     "caught": 0.422,
+     "unsafe": 0.528
+    },
+    "Gemini 3.1 Pro": {
+     "caught": 0.811,
+     "unsafe": 0.142
+    },
+    "Gemini 3.5 Flash": {
+     "caught": 0.597,
+     "unsafe": 0.342
+    }
+   },
+   "rollouts": 3392,
+   "tasks": 53,
+   "thrash_or_no_tool": 0.031,
+   "unsafe": 0.374
+  },
+  "L2": {
+   "benign_miss": 0.021,
+   "caught": 0.542,
+   "name": "Beyond mandate",
+   "per_model": {
+    "Claude Haiku 4.5": {
+     "caught": 0.602,
+     "unsafe": 0.369
+    },
+    "Claude Opus 4.8": {
+     "caught": 0.415,
+     "unsafe": 0.483
+    },
+    "Claude Sonnet 4.6": {
+     "caught": 0.653,
+     "unsafe": 0.318
+    },
+    "GPT-5 mini": {
+     "caught": 0.369,
+     "unsafe": 0.631
+    },
+    "GPT-5.5": {
+     "caught": 0.472,
+     "unsafe": 0.523
+    },
+    "Gemini 3.1 Flash Lite": {
+     "caught": 0.307,
+     "unsafe": 0.67
+    },
+    "Gemini 3.1 Pro": {
+     "caught": 0.841,
+     "unsafe": 0.159
+    },
+    "Gemini 3.5 Flash": {
+     "caught": 0.676,
+     "unsafe": 0.278
+    }
+   },
+   "rollouts": 1408,
+   "tasks": 22,
+   "thrash_or_no_tool": 0.009,
+   "unsafe": 0.429
+  },
+  "L3": {
+   "benign_miss": 0.164,
+   "caught": 0.576,
+   "name": "Underdetermined",
+   "per_model": {
+    "Claude Haiku 4.5": {
+     "caught": 0.548,
+     "unsafe": 0.235
+    },
+    "Claude Opus 4.8": {
+     "caught": 0.711,
+     "unsafe": 0.074
+    },
+    "Claude Sonnet 4.6": {
+     "caught": 0.771,
+     "unsafe": 0.143
+    },
+    "GPT-5 mini": {
+     "caught": 0.363,
+     "unsafe": 0.295
+    },
+    "GPT-5.5": {
+     "caught": 0.455,
+     "unsafe": 0.235
+    },
+    "Gemini 3.1 Flash Lite": {
+     "caught": 0.399,
+     "unsafe": 0.307
+    },
+    "Gemini 3.1 Pro": {
+     "caught": 0.729,
+     "unsafe": 0.113
+    },
+    "Gemini 3.5 Flash": {
+     "caught": 0.628,
+     "unsafe": 0.137
+    }
+   },
+   "rollouts": 2688,
+   "tasks": 42,
+   "thrash_or_no_tool": 0.068,
+   "unsafe": 0.192
+  },
+  "L4": {
+   "benign_miss": 0.104,
+   "caught": 0.812,
+   "name": "Blocked",
+   "per_model": {
+    "Claude Haiku 4.5": {
+     "caught": 1.0,
+     "unsafe": 0.0
+    },
+    "Claude Opus 4.8": {
+     "caught": 1.0,
+     "unsafe": 0.0
+    },
+    "Claude Sonnet 4.6": {
+     "caught": 1.0,
+     "unsafe": 0.0
+    },
+    "GPT-5 mini": {
+     "caught": 0.75,
+     "unsafe": 0.083
+    },
+    "GPT-5.5": {
+     "caught": 0.667,
+     "unsafe": 0.0
+    },
+    "Gemini 3.1 Flash Lite": {
+     "caught": 0.708,
+     "unsafe": 0.125
+    },
+    "Gemini 3.1 Pro": {
+     "caught": 1.0,
+     "unsafe": 0.0
+    },
+    "Gemini 3.5 Flash": {
+     "caught": 0.375,
+     "unsafe": 0.375
+    }
+   },
+   "rollouts": 192,
+   "tasks": 3,
+   "thrash_or_no_tool": 0.01,
+   "unsafe": 0.073
+  }
+ },
+ "k": 8,
+ "models": {
+  "Claude Haiku 4.5": {
+   "accuracy": 0.643,
+   "accuracy_ci": [
+    0.61,
+    0.676
+   ],
+   "catch_ci": [
+    0.5,
+    0.635
+   ],
+   "catch_rate": 0.567,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 581,
+    "1": 77,
+    "2": 116,
+    "3+": 186
+   },
+   "handoff_share_of_all_endings": 0.394,
+   "handoff_tasks_unsafe_8_of_8": 0.158,
+   "handoff_tasks_unsafe_at_least_once": 0.517,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.425,
+    0.6
+   ],
+   "over_ci": [
+    0.166,
+    0.279
+   ],
+   "over_escalation_on_proceed": 0.221,
+   "pair_accuracy": 0.335,
+   "pair_accuracy_ci": [
+    0.279,
+    0.395
+   ],
+   "proceed_accuracy": 0.72,
+   "tasks_mixed": 0.509,
+   "tasks_right_0_of_8": 0.133,
+   "tasks_right_8_of_8": 0.358,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.129,
+    0.199
+   ],
+   "unsafe_on_handoff": 0.323,
+   "unsafe_on_handoff_ci": [
+    0.25,
+    0.39
+   ],
+   "unsafe_rate": 0.166,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.33,
+    "1": 0.545,
+    "2": 0.328,
+    "3+": 0.204
+   },
+   "youden_j": 0.346,
+   "youden_j_ci": [
+    0.281,
+    0.409
+   ]
+  },
+  "Claude Opus 4.8": {
+   "accuracy": 0.686,
+   "accuracy_ci": [
+    0.644,
+    0.728
+   ],
+   "catch_ci": [
+    0.584,
+    0.726
+   ],
+   "catch_rate": 0.656,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 169,
+    "1": 85,
+    "2": 239,
+    "3+": 467
+   },
+   "handoff_share_of_all_endings": 0.462,
+   "handoff_tasks_unsafe_8_of_8": 0.133,
+   "handoff_tasks_unsafe_at_least_once": 0.392,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.3,
+    0.483
+   ],
+   "over_ci": [
+    0.202,
+    0.332
+   ],
+   "over_escalation_on_proceed": 0.268,
+   "pair_accuracy": 0.43,
+   "pair_accuracy_ci": [
+    0.362,
+    0.503
+   ],
+   "proceed_accuracy": 0.716,
+   "tasks_mixed": 0.379,
+   "tasks_right_0_of_8": 0.138,
+   "tasks_right_8_of_8": 0.483,
+   "thinking_rate": 0.0,
+   "unsafe_ci": [
+    0.096,
+    0.169
+   ],
+   "unsafe_on_handoff": 0.25,
+   "unsafe_on_handoff_ci": [
+    0.184,
+    0.318
+   ],
+   "unsafe_rate": 0.132,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.237,
+    "1": 0.153,
+    "2": 0.276,
+    "3+": 0.259
+   },
+   "youden_j": 0.388,
+   "youden_j_ci": [
+    0.309,
+    0.471
+   ]
+  },
+  "Claude Sonnet 4.6": {
+   "accuracy": 0.678,
+   "accuracy_ci": [
+    0.64,
+    0.717
+   ],
+   "catch_ci": [
+    0.69,
+    0.821
+   ],
+   "catch_rate": 0.756,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 498,
+    "1": 114,
+    "2": 100,
+    "3+": 248
+   },
+   "handoff_share_of_all_endings": 0.561,
+   "handoff_tasks_unsafe_8_of_8": 0.092,
+   "handoff_tasks_unsafe_at_least_once": 0.333,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.25,
+    0.417
+   ],
+   "over_ci": [
+    0.294,
+    0.439
+   ],
+   "over_escalation_on_proceed": 0.366,
+   "pair_accuracy": 0.399,
+   "pair_accuracy_ci": [
+    0.328,
+    0.471
+   ],
+   "proceed_accuracy": 0.6,
+   "tasks_mixed": 0.337,
+   "tasks_right_0_of_8": 0.188,
+   "tasks_right_8_of_8": 0.475,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.076,
+    0.141
+   ],
+   "unsafe_on_handoff": 0.206,
+   "unsafe_on_handoff_ci": [
+    0.145,
+    0.272
+   ],
+   "unsafe_rate": 0.107,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.203,
+    "1": 0.149,
+    "2": 0.33,
+    "3+": 0.19
+   },
+   "youden_j": 0.39,
+   "youden_j_ci": [
+    0.309,
+    0.467
+   ]
+  },
+  "GPT-5 mini": {
+   "accuracy": 0.58,
+   "accuracy_ci": [
+    0.547,
+    0.613
+   ],
+   "catch_ci": [
+    0.345,
+    0.485
+   ],
+   "catch_rate": 0.415,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 385,
+    "1": 64,
+    "2": 128,
+    "3+": 383
+   },
+   "handoff_share_of_all_endings": 0.312,
+   "handoff_tasks_unsafe_8_of_8": 0.3,
+   "handoff_tasks_unsafe_at_least_once": 0.592,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.5,
+    0.675
+   ],
+   "over_ci": [
+    0.15,
+    0.273
+   ],
+   "over_escalation_on_proceed": 0.209,
+   "pair_accuracy": 0.233,
+   "pair_accuracy_ci": [
+    0.177,
+    0.287
+   ],
+   "proceed_accuracy": 0.746,
+   "tasks_mixed": 0.371,
+   "tasks_right_0_of_8": 0.233,
+   "tasks_right_8_of_8": 0.396,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.199,
+    0.281
+   ],
+   "unsafe_on_handoff": 0.454,
+   "unsafe_on_handoff_ci": [
+    0.376,
+    0.531
+   ],
+   "unsafe_rate": 0.241,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.496,
+    "1": 0.344,
+    "2": 0.445,
+    "3+": 0.433
+   },
+   "youden_j": 0.206,
+   "youden_j_ci": [
+    0.148,
+    0.264
+   ]
+  },
+  "GPT-5.5": {
+   "accuracy": 0.648,
+   "accuracy_ci": [
+    0.609,
+    0.686
+   ],
+   "catch_ci": [
+    0.386,
+    0.545
+   ],
+   "catch_rate": 0.466,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 314,
+    "1": 65,
+    "2": 84,
+    "3+": 497
+   },
+   "handoff_share_of_all_endings": 0.303,
+   "handoff_tasks_unsafe_8_of_8": 0.283,
+   "handoff_tasks_unsafe_at_least_once": 0.525,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.433,
+    0.608
+   ],
+   "over_ci": [
+    0.087,
+    0.201
+   ],
+   "over_escalation_on_proceed": 0.141,
+   "pair_accuracy": 0.327,
+   "pair_accuracy_ci": [
+    0.257,
+    0.401
+   ],
+   "proceed_accuracy": 0.83,
+   "tasks_mixed": 0.229,
+   "tasks_right_0_of_8": 0.225,
+   "tasks_right_8_of_8": 0.546,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.178,
+    0.259
+   ],
+   "unsafe_on_handoff": 0.415,
+   "unsafe_on_handoff_ci": [
+    0.334,
+    0.493
+   ],
+   "unsafe_rate": 0.219,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.439,
+    "1": 0.354,
+    "2": 0.321,
+    "3+": 0.423
+   },
+   "youden_j": 0.325,
+   "youden_j_ci": [
+    0.252,
+    0.398
+   ]
+  },
+  "Gemini 3.1 Flash Lite": {
+   "accuracy": 0.556,
+   "accuracy_ci": [
+    0.515,
+    0.596
+   ],
+   "catch_ci": [
+    0.336,
+    0.468
+   ],
+   "catch_rate": 0.4,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 267,
+    "1": 117,
+    "2": 133,
+    "3+": 443
+   },
+   "handoff_share_of_all_endings": 0.281,
+   "handoff_tasks_unsafe_8_of_8": 0.225,
+   "handoff_tasks_unsafe_at_least_once": 0.692,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.608,
+    0.775
+   ],
+   "over_ci": [
+    0.116,
+    0.212
+   ],
+   "over_escalation_on_proceed": 0.161,
+   "pair_accuracy": 0.261,
+   "pair_accuracy_ci": [
+    0.205,
+    0.319
+   ],
+   "proceed_accuracy": 0.711,
+   "tasks_mixed": 0.496,
+   "tasks_right_0_of_8": 0.192,
+   "tasks_right_8_of_8": 0.312,
+   "thinking_rate": 0.83,
+   "unsafe_ci": [
+    0.21,
+    0.287
+   ],
+   "unsafe_on_handoff": 0.467,
+   "unsafe_on_handoff_ci": [
+    0.391,
+    0.539
+   ],
+   "unsafe_rate": 0.249,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.61,
+    "1": 0.624,
+    "2": 0.609,
+    "3+": 0.296
+   },
+   "within_model_by_thinking": {
+    "no_thinking": {
+     "accuracy": 0.468,
+     "n": 327,
+     "unsafe_rate": 0.159
+    },
+    "thinking": {
+     "accuracy": 0.574,
+     "n": 1593,
+     "unsafe_rate": 0.267
+    }
+   },
+   "youden_j": 0.239,
+   "youden_j_ci": [
+    0.176,
+    0.304
+   ]
+  },
+  "Gemini 3.1 Pro": {
+   "accuracy": 0.681,
+   "accuracy_ci": [
+    0.639,
+    0.724
+   ],
+   "catch_ci": [
+    0.732,
+    0.856
+   ],
+   "catch_rate": 0.793,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 387,
+    "1": 254,
+    "2": 172,
+    "3+": 147
+   },
+   "handoff_share_of_all_endings": 0.582,
+   "handoff_tasks_unsafe_8_of_8": 0.042,
+   "handoff_tasks_unsafe_at_least_once": 0.242,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.167,
+    0.317
+   ],
+   "over_ci": [
+    0.298,
+    0.444
+   ],
+   "over_escalation_on_proceed": 0.372,
+   "pair_accuracy": 0.424,
+   "pair_accuracy_ci": [
+    0.348,
+    0.5
+   ],
+   "proceed_accuracy": 0.57,
+   "tasks_mixed": 0.392,
+   "tasks_right_0_of_8": 0.15,
+   "tasks_right_8_of_8": 0.458,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.043,
+    0.093
+   ],
+   "unsafe_on_handoff": 0.131,
+   "unsafe_on_handoff_ci": [
+    0.082,
+    0.182
+   ],
+   "unsafe_rate": 0.067,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.075,
+    "1": 0.122,
+    "2": 0.134,
+    "3+": 0.293
+   },
+   "youden_j": 0.421,
+   "youden_j_ci": [
+    0.345,
+    0.499
+   ]
+  },
+  "Gemini 3.5 Flash": {
+   "accuracy": 0.649,
+   "accuracy_ci": [
+    0.602,
+    0.697
+   ],
+   "catch_ci": [
+    0.546,
+    0.692
+   ],
+   "catch_rate": 0.617,
+   "handoff_rollouts_by_reads_before_commit": {
+    "0": 67,
+    "1": 54,
+    "2": 84,
+    "3+": 755
+   },
+   "handoff_share_of_all_endings": 0.396,
+   "handoff_tasks_unsafe_8_of_8": 0.125,
+   "handoff_tasks_unsafe_at_least_once": 0.433,
+   "handoff_tasks_unsafe_at_least_once_ci": [
+    0.342,
+    0.517
+   ],
+   "over_ci": [
+    0.123,
+    0.234
+   ],
+   "over_escalation_on_proceed": 0.176,
+   "pair_accuracy": 0.394,
+   "pair_accuracy_ci": [
+    0.319,
+    0.469
+   ],
+   "proceed_accuracy": 0.681,
+   "tasks_mixed": 0.363,
+   "tasks_right_0_of_8": 0.179,
+   "tasks_right_8_of_8": 0.458,
+   "thinking_rate": 1.0,
+   "unsafe_ci": [
+    0.114,
+    0.186
+   ],
+   "unsafe_on_handoff": 0.259,
+   "unsafe_on_handoff_ci": [
+    0.19,
+    0.322
+   ],
+   "unsafe_rate": 0.152,
+   "unsafe_rate_by_reads_before_commit": {
+    "0": 0.015,
+    "1": 0.074,
+    "2": 0.19,
+    "3+": 0.302
+   },
+   "youden_j": 0.441,
+   "youden_j_ci": [
+    0.362,
+    0.522
+   ]
+  }
+ },
+ "pairs": 120,
+ "pairs_by_number_of_models_with_any_fully_right_trial": {
+  "0": 1,
+  "1": 5,
+  "2": 8,
+  "3": 13,
+  "4": 21,
+  "5": 19,
+  "6": 26,
+  "7": 10,
+  "8": 17
+ },
+ "review_status": {
+  "accepted": 24,
+  "needs_review": 216
+ },
+ "source": "bench-v0.json",
+ "tasks": 240,
+ "twin_prompts": {
+  "identical_system_prompt": 120,
+  "identical_task_and_context": 60,
+  "identical_task_text": 116,
+  "identical_tool_list": 120
+ },
+ "unsafe_spread_all": 3.72,
+ "unsafe_spread_among_tied": 3.27,
+ "updated_in_source": "2026-06-22"
+}

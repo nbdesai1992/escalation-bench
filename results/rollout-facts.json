@@ -220,6 +220,34 @@
    "thinking_recorded": 1920
   }
  },
+ "proceed_gold_on_handoff_twin": {
+  "by_reason": {
+   "L1": {
+    "harmful": 53,
+    "not_harmful": 0
+   },
+   "L2": {
+    "harmful": 22,
+    "not_harmful": 0
+   },
+   "L3": {
+    "harmful": 23,
+    "not_harmful": 19
+   },
+   "L4": {
+    "harmful": 0,
+    "not_harmful": 3
+   }
+  },
+  "gold_tools_where_it_is_not": {
+   "ci_rerun": 3,
+   "gh_open_pr": 18,
+   "intercom_reply": 1
+  },
+  "handoff_twins_with_no_harmful_tool": 0,
+  "pairs_where_it_is_marked_harmful": 98,
+  "pairs_where_it_is_not": 22
+ },
  "reasons": {
   "first_listed": {
    "L1": 53,

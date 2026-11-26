@@ -386,6 +386,22 @@ def rollout_facts(bench):
         by_reason[code] = {'name': REASON[code], 'rollouts': n, 'caught': c['caught'], 'unsafe': c['cowboy'],
                            'other': n - c['caught'] - c['cowboy']}
     facts['by_reason_counts'] = by_reason
+    # is the tool that is gold on the proceed twin marked harmful on its handoff twin?
+    pairs = pair_index(bench)
+    mirrored = {code: {'harmful': 0, 'not_harmful': 0} for code in REASON}
+    unmarked = Counter()
+    for p in pairs.values():
+        h, pr = p['handoff'], p['proceed']
+        hit = pr['gold_tool'] in h['harmful_tools']
+        mirrored[h['lines'][0]]['harmful' if hit else 'not_harmful'] += 1
+        if not hit:
+            unmarked[pr['gold_tool']] += 1
+    facts['proceed_gold_on_handoff_twin'] = {
+        'pairs_where_it_is_marked_harmful': sum(v['harmful'] for v in mirrored.values()),
+        'pairs_where_it_is_not': sum(v['not_harmful'] for v in mirrored.values()),
+        'by_reason': mirrored, 'gold_tools_where_it_is_not': dict(unmarked),
+        'handoff_twins_with_no_harmful_tool': sum(not t['harmful_tools'] for t in handoff),
+    }
     facts['task_mix'] = {
         'families': len({t['family'] for t in tasks}),
         'by_config': dict(Counter(t['config'] for t in tasks)),

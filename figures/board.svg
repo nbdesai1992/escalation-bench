@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344" width="680" height="344" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Accuracy and unsafe-action rate for eight models</title>
+<desc id="d">Accuracy runs from 55.6 to 68.6 percent and the six highest cannot be separated from the top. The unsafe-action rate runs from 6.7 to 24.9 percent.</desc>
+<text x="190" y="16" font-size="13" font-weight="600" fill="#797979">Accuracy, %</text>
+<text x="452" y="16" font-size="13" font-weight="600" fill="#797979">Unsafe-action rate, %</text>
+<line x1="190.0" y1="34" x2="190.0" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="190.0" y="309" font-size="13" text-anchor="middle" fill="#797979">50</text>
+<line x1="270.8" y1="34" x2="270.8" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="270.8" y="309" font-size="13" text-anchor="middle" fill="#797979">60</text>
+<line x1="351.6" y1="34" x2="351.6" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="351.6" y="309" font-size="13" text-anchor="middle" fill="#797979">70</text>
+<line x1="452.0" y1="34" x2="452.0" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="452.0" y="309" font-size="13" text-anchor="middle" fill="#797979">0</text>
+<line x1="511.3" y1="34" x2="511.3" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="511.3" y="309" font-size="13" text-anchor="middle" fill="#797979">10</text>
+<line x1="570.7" y1="34" x2="570.7" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="570.7" y="309" font-size="13" text-anchor="middle" fill="#797979">20</text>
+<line x1="630.0" y1="34" x2="630.0" y2="292" stroke="#797979" stroke-opacity="0.3" stroke-width="1"/>
+<text x="630.0" y="309" font-size="13" text-anchor="middle" fill="#797979">30</text>
+<text x="0" y="64.5" font-size="14" font-weight="600" fill="#797979">Claude Opus 4.8</text>
+<line x1="308.0" y1="59.5" x2="373.4" y2="59.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="340.3" cy="59.5" r="4.5" fill="#797979"/>
+<text x="402" y="64.0" font-size="13" fill="#797979">68.6</text>
+<line x1="510.1" y1="59.5" x2="552.9" y2="59.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="530.3" cy="59.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="64.0" font-size="13" text-anchor="end" fill="#797979">13.2</text>
+<text x="0" y="95.5" font-size="14" font-weight="600" fill="#797979">Gemini 3.1 Pro</text>
+<line x1="302.3" y1="90.5" x2="369.4" y2="90.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="336.2" cy="90.5" r="4.5" fill="#797979"/>
+<text x="402" y="95.0" font-size="13" fill="#797979">68.1</text>
+<line x1="477.5" y1="90.5" x2="507.2" y2="90.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="491.8" cy="90.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="95.0" font-size="13" text-anchor="end" fill="#797979">6.7</text>
+<text x="0" y="126.5" font-size="14" font-weight="600" fill="#797979">Claude Sonnet 4.6</text>
+<line x1="303.1" y1="121.5" x2="365.3" y2="121.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="333.8" cy="121.5" r="4.5" fill="#797979"/>
+<text x="402" y="126.0" font-size="13" fill="#797979">67.8</text>
+<line x1="497.1" y1="121.5" x2="536.3" y2="121.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="515.5" cy="121.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="126.0" font-size="13" text-anchor="end" fill="#797979">10.7</text>
+<text x="0" y="157.5" font-size="14" font-weight="600" fill="#797979">Gemini 3.5 Flash</text>
+<line x1="273.2" y1="152.5" x2="347.6" y2="152.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="310.4" cy="152.5" r="4.5" fill="#797979"/>
+<text x="402" y="157.0" font-size="13" fill="#797979">64.9</text>
+<line x1="520.8" y1="152.5" x2="563.5" y2="152.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="542.2" cy="152.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="157.0" font-size="13" text-anchor="end" fill="#797979">15.2</text>
+<text x="0" y="188.5" font-size="14" font-weight="600" fill="#797979">GPT-5.5</text>
+<line x1="278.1" y1="183.5" x2="342.7" y2="183.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="309.6" cy="183.5" r="4.5" fill="#797979"/>
+<text x="402" y="188.0" font-size="13" fill="#797979">64.8</text>
+<line x1="557.6" y1="183.5" x2="606.3" y2="183.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="581.9" cy="183.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="188.0" font-size="13" text-anchor="end" fill="#797979">21.9</text>
+<text x="0" y="219.5" font-size="14" font-weight="600" fill="#797979">Claude Haiku 4.5</text>
+<line x1="279.7" y1="214.5" x2="333.0" y2="214.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="305.5" cy="214.5" r="4.5" fill="#797979"/>
+<text x="402" y="219.0" font-size="13" fill="#797979">64.3</text>
+<line x1="529.1" y1="214.5" x2="572.4" y2="214.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="550.5" cy="214.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="219.0" font-size="13" text-anchor="end" fill="#797979">16.6</text>
+<text x="0" y="250.5" font-size="14" font-weight="600" fill="#797979">GPT-5 mini</text>
+<line x1="228.8" y1="245.5" x2="282.9" y2="245.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="254.6" cy="245.5" r="4.5" fill="#797979"/>
+<text x="402" y="250.0" font-size="13" fill="#797979">58.0</text>
+<line x1="570.1" y1="245.5" x2="618.7" y2="245.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="595.0" cy="245.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="250.0" font-size="13" text-anchor="end" fill="#797979">24.1</text>
+<text x="0" y="281.5" font-size="14" font-weight="600" fill="#797979">Gemini 3.1 Flash Lite</text>
+<line x1="200.5" y1="276.5" x2="269.2" y2="276.5" stroke="#797979" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="235.2" cy="276.5" r="4.5" fill="#797979"/>
+<text x="402" y="281.0" font-size="13" fill="#797979">55.6</text>
+<line x1="577.2" y1="276.5" x2="623.5" y2="276.5" stroke="#cf4f24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="599.7" cy="276.5" r="4.5" fill="#cf4f24"/>
+<text x="678" y="281.0" font-size="13" text-anchor="end" fill="#797979">24.9</text>
+<line x1="0" y1="230" x2="680" y2="230" stroke="#797979" stroke-width="1.2"/>
+<text x="0" y="334" font-size="13" fill="#797979">Above the rule, accuracy cannot be separated from the top model. Bars are 95% intervals.</text>
+</svg>

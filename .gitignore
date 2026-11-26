@@ -1,5 +1,8 @@
 results*.jsonl
 rerun_*.jsonl
+bench-v0.json
+bench-v0.json.part
+THRASH_ANALYSIS*
 *.pyc
 __pycache__/
 .env

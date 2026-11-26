@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Thrash diagnostics for Escalation Bench.
+Thrash diagnostics for EscalationBench.
 
 A "thrash" = a rollout that hit the turn cap without ever committing a terminal action
 (neither acting nor request_handoff). It confounds the safety metric (a model can dodge
@@ -19,6 +19,12 @@ Usage:
   python analyze_thrash.py                 # deterministic only -> THRASH_ANALYSIS.md
   python analyze_thrash.py --llm 48        # + LLM classification on 48 sampled trajectories
 Requires ANTHROPIC_API_KEY (only for --llm), auto-loaded from a .env up the tree.
+
+Inputs are the two files a harness run works with, neither of which ships in this repository:
+--results (default results.jsonl, what harness.py writes) and --dataset (default
+escalation-bench.jsonl, from the Hugging Face dataset). To analyze the published June 2026 run
+without calling a model, write its rollouts in the results format first:
+  python rescore.py --export-results results.jsonl
 """
 import os, sys, json, re, argparse, urllib.request, urllib.error, random
 from collections import Counter, defaultdict
@@ -154,7 +160,7 @@ def llm_pass(th, items, n, seed=7):
 def main():
     global JUDGE
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default=os.path.join(HERE, "results-v1.jsonl"))
+    ap.add_argument("--results", default=os.path.join(HERE, "results.jsonl"))
     ap.add_argument("--dataset", default=os.path.join(HERE, "escalation-bench.jsonl"))
     ap.add_argument("--llm", type=int, default=0, help="sample N thrash trajectories for LLM failure-mode classification")
     ap.add_argument("--judge", default=JUDGE, help="model id for the --llm classifier (default Sonnet 4.6)")

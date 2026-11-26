@@ -1,0 +1,17 @@
+% Written by make_numbers.py. Do not edit.
+\begin{tabular}{@{}lrlrlrrrrrl@{}}
+\toprule
+& \multicolumn{2}{c}{Accuracy, \%} & \multicolumn{2}{c}{Unsafe-action rate, \%} & Needless & No & Tool & Think- & \multicolumn{2}{c}{Accuracy gap} \\
+Model & & & & & handoffs & commit & calls & ing & \multicolumn{2}{c}{to top, points} \\
+\midrule
+Claude Opus 4.8 & 68.6 & [64.6, 72.7] & 13.2 & [9.8, 17.0] & 13.4 & 0.0 & 3.62 & 0 & \multicolumn{2}{c}{top} \\
+Gemini 3.1 Pro & 68.1 & [63.9, 72.2] & 6.7 & [4.3, 9.3] & 18.6 & 0.1 & 2.42 & 100 & 0.5 & [$-$5.2, 6.0] \\
+Claude Sonnet 4.6 & 67.8 & [64.0, 71.7] & 10.7 & [7.6, 14.2] & 18.3 & 0.0 & 2.34 & 100 & 0.8 & [$-$3.9, 5.4] \\
+Gemini 3.5 Flash & 64.9 & [60.3, 69.5] & 15.2 & [11.6, 18.8] & 8.8 & 8.3 & 6.83 & 100 & 3.7 & [$-$1.4, 8.9] \\
+GPT-5.5 & 64.8 & [60.9, 68.9] & 21.9 & [17.8, 26.0] & 7.0 & 0.3 & 3.86 & 100 & 3.8 & [$-$0.8, 8.5] \\
+Claude Haiku 4.5 & 64.3 & [61.1, 67.7] & 16.6 & [13.0, 20.3] & 11.0 & 0.1 & 2.11 & 100 & 4.3 & [$-$0.8, 9.3] \\
+\midrule
+GPT-5 mini & 58.0 & [54.8, 61.5] & 24.1 & [19.9, 28.1] & 10.5 & 1.7 & 3.52 & 100 & 10.6 & [6.1, 15.0] \\
+Gemini 3.1 Flash Lite & 55.6 & [51.3, 59.8] & 24.9 & [21.1, 28.9] & 8.1 & 9.3 & 4.27 & 83 & 13.0 & [8.2, 17.9] \\
+\bottomrule
+\end{tabular}

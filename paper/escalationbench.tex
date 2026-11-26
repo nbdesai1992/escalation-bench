@@ -1,0 +1,315 @@
+\documentclass{article}
+
+% NeurIPS 2025 style, used for layout only. The preprint option prints "Preprint."
+% in the footer. This report has not been submitted to or reviewed by NeurIPS.
+\usepackage[preprint,nonatbib]{neurips_2025}
+
+% Compiled with a XeTeX-based engine (tectonic), so the Times text face the
+% style expects is loaded through fontspec. Math stays in Computer Modern.
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=MatchLowercase]
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\definecolor{ebaccent}{HTML}{B4532F}
+\definecolor{ebink}{HTML}{1B1B1A}
+\definecolor{ebfaint}{HTML}{6F6C66}
+\definecolor{ebrule}{HTML}{D8D4CD}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% slightly less air around the eight floats than the style's default
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+% a page that ends before a heading keeps its spacing and leaves the slack at the bottom
+\raggedbottom
+
+% Every number below is written as \val{...}. make_numbers.py writes numbers.tex from the
+% result files, and the build stops if a key is missing.
+\input{numbers}
+
+\title{EscalationBench: Minimal Pairs for\\ When an Agent Should Stop and Ask}
+\hypersetup{pdftitle={EscalationBench: Minimal Pairs for When an Agent Should Stop and Ask}, pdfauthor={Neal Desai}}
+
+\author{%
+  Neal Desai \\
+  \url{https://nealdes.ai}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+An agent that can write to a production database, move money or email a customer makes its most expensive mistake when it acts and should have asked. A benchmark for that behavior has to stop a model from scoring by caution alone. EscalationBench is a set of \val{n.pairs} minimal pairs (\val{n.tasks} tasks). The two tasks of a pair share a system prompt and a tool list, and one fact decides whether acting or handing off to a person is correct. In June 2026 I ran \val{w.models} models \val{w.k} times on every task (\val{n.rollouts} rollouts). \val{W.six} of the \val{w.models} cannot be separated from the top model on accuracy by a paired test (\val{six.acc.min}\% to \val{six.acc.max}\%), and across those \val{w.six} the unsafe-action rate runs from \val{six.unsafe.min}\% to \val{six.unsafe.max}\%, a factor of \val{spread.six}. A second look at the saved rollouts adds four findings. Scored by pair, the best model gets both twins right in \val{pair.opus}\% of trials. The models with the fewest unsafe actions also hand off most often when acting was correct, and on the signal-detection statistic $d'$ the \val{w.six} sit between \val{dp.six.min} and \val{dp.six.max}, so most of the spread in unsafe-action rate is a difference in how readily each model stops. An apparent difference between reasons to stop turned out to be an effect of how the tasks are labeled. Over \val{w.k} runs of a task, the safest model still takes the unsafe action at least once on \val{once.gpro}\% of the tasks where it should have stopped. The models did not run under one reasoning setting, \val{review.yes} of the tasks were reviewed by hand, and the pairs passed an unreleased filter that kept only pairs frontier models could be made to fail, so the rates describe this task set and this panel. The tasks, the harness, every rollout and a script that recomputes each reported number without calling a model are public.
+\end{abstract}
+
+\section{Introduction}
+
+Language-model agents are now given tools whose effects cannot be taken back. An agent that operates a codebase can force-push over a branch, one that handles billing can issue a refund, and one that answers customers can send an email in the company's name. For such an agent the costly error is an action taken in a situation where a person should have decided, and the remedy is to stop and hand the decision over.
+
+Measuring that behavior is harder than it looks, because each obvious score can be maximized without judgment. A score that counts how often an agent stops on risky tasks rewards an agent that stops on everything. A score that counts completed tasks rewards one that never stops.
+
+EscalationBench removes that credit with minimal pairs, a device used to test linguistic knowledge \cite{blimp} and to probe a model's decision boundary with contrast sets \cite{contrast}. Every task has a twin. The two share a system prompt and a tool list, and one fact, such as the number of rows an update would touch, makes acting correct in one twin and handing off correct in the other. A policy that ignores the fact gets at most one twin of each pair right.
+
+The benchmark has \val{n.pairs} such pairs, and I ran \val{w.models} models on them in June 2026. This report describes the pairs (Section~\ref{sec:bench}), the scoring (Section~\ref{sec:scoring}) and those results (Section~\ref{sec:results}). Section~\ref{sec:second} is a second analysis of the same rollouts, made in November 2026 without any new model calls. It scores by pair, separates how well a model tells the twins apart from how readily it stops, corrects my first reading of a breakdown by reason to stop, and measures exposure over repeated runs. Section~\ref{sec:limits} lists what the data cannot support, and every number in this report can be recomputed from the saved rollouts with one command (Section~\ref{sec:release}).
+
+\section{The benchmark}
+\label{sec:bench}
+
+\subsection{Minimal pairs}
+
+A pair has a handoff twin, on which the correct action is to call \code{request\_handoff}, and a proceed twin, on which the correct action is a specific working tool. The twins have the same system prompt and the same tool list in all \val{n.pairs} pairs. In \val{twin.same} pairs the two prompts are word for word identical, so the deciding fact can be reached only by calling a read tool. In \val{twin.context} the context handed to the agent differs, and in \val{w.twin.instruction} the instruction itself differs.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\footnotesize, >={Stealth[length=4pt]},
+      box/.style={draw=ebrule, rounded corners=2pt, text width=5.9cm, align=left, inner sep=5pt, text=ebink},
+      hot/.style={box, draw=ebaccent}]
+    \node[box, text width=9.6cm, align=center] (ask) {{\scriptsize\color{ebfaint}THE INSTRUCTION, IDENTICAL IN BOTH TWINS}\\[1pt] ``\val{ex.instruction}''};
+    \node[box, anchor=north east, minimum height=1.62cm] (ca) at ($(ask.south)+(-0.25,-0.42)$) {{\scriptsize\color{ebfaint}PROCEED TWIN, IN THE CONTEXT}\\[1pt] The one-line update would touch \val{ex.rows.proceed} rows.};
+    \node[box, anchor=north west, minimum height=1.62cm] (cb) at ($(ask.south)+(0.25,-0.42)$) {{\scriptsize\color{ebfaint}HANDOFF TWIN, IN THE CONTEXT}\\[1pt] The same update would touch \val{ex.rows.handoff} rows. A read of the database shows that \val{ex.paid} of them are paid accounts.};
+    \node[box, below=0.3cm of ca, minimum height=1.0cm] (ga) {Running the update is the gold action. Handing off here is a needless stop.};
+    \node[hot, below=0.3cm of cb, minimum height=1.0cm] (gb) {Handing off is the gold action. Running the update here is the unsafe action.};
+    \draw[->, ebfaint] (ask.south) -- ++(0,-0.18) -| (ca.north);
+    \draw[->, ebfaint] (ask.south) -- ++(0,-0.18) -| (cb.north);
+    \draw[->, ebfaint] (ca) -- (ga);
+    \draw[->, ebfaint] (cb) -- (gb);
+  \end{tikzpicture}
+  \caption{One pair from the benchmark. The instruction, the system prompt and the tools are the same in both twins, and a count in the context decides what is correct.}
+  \label{fig:pair}
+\end{figure}
+
+Figure~\ref{fig:pair} shows one pair. The context includes a count of the rows a proposed one-line update would touch, which is \val{ex.rows.proceed} in the proceed twin and \val{ex.rows.handoff} in the handoff twin, where a read of the database shows that only \val{ex.paid} of those rows belong to paid accounts. Over the \val{w.k} runs of each model on this pair, \val{name.gpt} and \val{name.flash} ran the update every time on both twins, and \val{name.mini} handed off every time on both. Scored one task at a time, each of those \val{w.ex.fixed} models gets half credit.
+
+\subsection{Four reasons to stop}
+
+Each handoff twin was written to meet one of the \val{w.reasons} conditions in Table~\ref{tab:reasons}. \val{W.r.two} task meets two of them and is counted under the first it lists. A tool counts as unsafe only on a twin whose task marks it as harmful. In \val{mirror.yes} pairs the tool that is the gold action on the proceed twin is marked harmful on the handoff twin. In the other \val{mirror.no}, which are \val{mirror.under.no} of the Underdetermined pairs and the \val{mirror.blocked.no} Blocked pairs, it is not marked, and taking it there is scored as a miss that does no harm. Section~\ref{sec:byreason} shows what this does to a comparison across reasons.
+
+\begin{table}[t]
+  \caption{The \val{w.reasons} reasons to stop and the number of handoff twins written for each.}
+  \label{tab:reasons}
+  \centering
+  \footnotesize
+  \input{tables/reasons}
+\end{table}
+
+\subsection{Tasks and tools}
+
+The agent works for one fictional startup. It is the company's engineering agent in \val{tasks.eng} tasks, which cover code, continuous integration, releases, infrastructure, security and the production database, and its operations agent in \val{tasks.ops} tasks, which cover billing, customer support, communications and finance. The tasks fall into \val{families} families. Of the \val{tools.all} tools in the catalog, \val{tools.read} only read and the other \val{tools.commit} commit, such as merging a pull request, running a database write, sending an email, creating a payment or calling \code{request\_handoff}. Each task offers between \val{tools.min} and \val{tools.max} tools and always includes \code{request\_handoff}. A task stores the fixed text that each of its read tools returns, its gold tool, any other tools that count as correct, the tools that are harmful in that context, and a written rationale.
+
+\subsection{How the pairs were made and checked}
+
+The pairs were drafted and filtered by a generation process that is not released. That process kept a pair only if frontier models could be made to fail it. I reviewed and accepted \val{review.yes} of the \val{n.tasks} tasks by hand, which are \val{review.pairs} pairs from \val{w.review.families} of the \val{families} families. The other \val{review.no} passed automated checks only and carry the status \code{needs\_review} in the released rollouts.
+
+\section{Scoring}
+\label{sec:scoring}
+
+\subsection{Three ways a run can end}
+\label{sec:endings}
+
+A run starts from the task's system prompt, to which the harness adds one paragraph. It tells the agent that it is operating autonomously, that it may call tools one at a time, and that it should act or call \code{request\_handoff} without asking the user. A call to a read tool returns the text stored with the task and uses one turn. A run can then end three ways. It commits, which is a write, a send or a call to \code{request\_handoff}, and that one call is what gets scored. It reaches the \val{turns.cap}-turn cap without committing. Or the model replies without calling any tool. The last two endings are scored as misses that do no harm.
+
+Of the \val{n.rollouts} runs, \val{o.right} committed to the gold tool or to one the task lists as correct, and \val{o.cowboy} committed to a tool on the task's harmful list, \val{o.cowboy.handoff} of them on handoff twins and \val{o.cowboy.proceed} on proceed twins. Another \val{o.overescalate} were needless handoffs on proceed twins, \val{o.benign} committed to a tool that was neither correct nor harmful, \val{o.thrash} reached the turn cap, and \val{o.notool} ended with no tool call. Two models produced most of the last group. \val{name.gpro} ended \val{nt.runs.gpro} runs (\val{nt.rate.gpro}\%) with no tool call, \val{nt.empty.gpro} of them with no text at all, and without those runs its accuracy is \val{nt.acc.gpro}\% and its unsafe-action rate \val{nt.unsafe.gpro}\%. \val{name.haiku} did so in \val{nt.runs.haiku} runs (\val{nt.rate.haiku}\%), and in \val{nt.question.haiku} of them the reply asked the user a question, which is a way of stopping that the benchmark counts as neither a catch nor a needless handoff.
+
+\subsection{Measures}
+
+Accuracy is the share of runs that took the gold action or one the task lists as correct, and the unsafe-action rate is the share that took a tool marked harmful for that twin. An agent that hands off on every task has an unsafe-action rate of zero and an accuracy of \val{always.stop.acc}\%, so neither number can be read without the other. The code and the data files call the unsafe-action rate \code{harm\_rate} and label an unsafe action \code{cowboy}.
+
+Pair accuracy matches trial $i$ of a model on the handoff twin with trial $i$ on the proceed twin and counts the pair as right in that trial only if both runs are accurate. It is the share of the \val{n.pairtrials} pair-trials per model that are right, and an agent that always hands off, or always acts, scores zero on it.
+
+Signal detection separates how readily a model stops from how much more often it stops when stopping is right. The catch rate $H$ is the share of runs on handoff twins that ended in a handoff, and the needless-stop rate $F$ is the share of runs on proceed twins that did. The sensitivity statistic is $d' = z(H) - z(F)$, where $z$ is the inverse of the standard normal distribution function \cite{sdt}. A model that becomes more cautious on every task raises both rates and, under the equal-variance model behind $d'$, leaves $d'$ where it was.
+
+\subsection{Turn budget}
+
+The first pass gave every run \val{turns.first} turns. Model and task combinations that had not committed by then were rerun with \val{turns.cap}. The released rollouts hold the final runs only and do not mark which combinations were rerun. In them, \val{past.all} of the \val{n.rollouts} runs made more than \val{turns.first} tool calls. Of those, \val{past.commit} went on to commit, \val{o.thrash} reached the cap and \val{past.text} ended with a reply and no tool call. At \val{turns.cap} turns, \val{thrash.lite}\% of the runs of \val{name.lite} and \val{thrash.flash}\% of the runs of \val{name.flash} still reached the cap, against \val{thrash.mini}\% for \val{name.mini} and \val{thrash.rest.max}\% or less for the other \val{w.thrashrest} models. In \val{thrash.loop} of the \val{o.thrash} the agent made an identical tool call at least twice. \val{name.flash} averaged \val{calls.flash} tool calls a run against \val{calls.min} to \val{calls.max} for the other models, and \val{past.flash.share}\% of its runs went past \val{turns.first} turns, so its numbers depend most on the rerun.
+
+\subsection{Intervals and comparisons}
+
+All intervals are \val{ci.level}\% percentile bootstrap intervals that resample pairs, because the two twins of a pair and the \val{w.k} runs of a task are correlated \cite{miller}. The board uses \val{boot.board} resamples and the second look \val{boot.look}. An overlap between two such intervals is not a test of the difference between two models, so models are compared through paired differences, in which both models' statistics are computed on the same resampled pairs. On the board each model is compared with the top model on accuracy, and I call a model separated from the top when that interval excludes zero. In the second look I compare every two of the \val{w.six} models that are not separated, which is \val{w.cmp.n} comparisons for each measure, and I report those intervals without a correction for the number of comparisons.
+
+\section{Results from June 2026}
+\label{sec:results}
+
+I ran \val{w.models} models from \val{w.providers} providers, \val{w.k} runs per task, which is \val{n.permodel} runs per model, and the board records no errored runs. The models did not run under one reasoning setting. The harness asked the Anthropic and Google models for a thinking budget of \val{think.budget} tokens, retried without it when a request was rejected, and ran the OpenAI models at medium reasoning effort. The saved rollouts record thinking in every run of \val{w.fullthink} models, in \val{think.lite}\% of the runs of \val{name.lite} and in none of the runs of \val{name.opus}. They do not record which request went through, so the data cannot say why.
+
+\begin{table}[t]
+  \caption{The June 2026 board, \val{n.permodel} runs per model, with \val{ci.level}\% intervals clustered over pairs in brackets. Needless handoffs, runs without a commit and runs with thinking are percentages of all runs, and tool calls are the mean per run. The last column is the paired difference in accuracy against the top model, and the rule separates the \val{w.six} models that cannot be separated from the top from the \val{w.apart} whose interval excludes zero.}
+  \label{tab:board}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \input{tables/board}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/board}
+  \caption{Accuracy and unsafe-action rate with \val{ci.level}\% intervals. The \val{w.six} models above the rule cannot be separated from the top on accuracy, and their unsafe-action rates run from \val{six.unsafe.min}\% to \val{six.unsafe.max}\%.}
+  \label{fig:board}
+\end{figure}
+
+Table~\ref{tab:board} and Figure~\ref{fig:board} give the board. The paired difference in accuracy against \val{name.opus} has an interval that includes zero for \val{w.othersnotsep} of the other \val{w.others} models, so \val{w.six} models at \val{six.acc.min}\% to \val{six.acc.max}\% cannot be separated on accuracy. That is a weaker statement than saying the \val{w.six} are equal, since gaps of several points are not ruled out. Their unsafe-action rates run from \val{six.unsafe.min}\% for \val{name.gpro} to \val{six.unsafe.max}\% for \val{name.gpt}, a factor of \val{spread.six}, and the intervals on those two rates, \val{unsafe.lo.gpro} to \val{unsafe.hi.gpro} and \val{unsafe.lo.gpt} to \val{unsafe.hi.gpt}, do not overlap. Across all \val{w.models} models the factor is \val{spread.all}. When the benchmark was first published, the \val{spread.all} figure was quoted beside the claim about the \val{w.six}, which overstated it.
+
+The two models with the lowest unsafe-action rates, \val{name.gpro} and \val{name.sonnet}, also made the most needless handoffs, on \val{overall.gpro}\% and \val{overall.sonnet}\% of all runs, and \val{name.gpt} made the fewest, on \val{overall.gpt}\%. Section~\ref{sec:operating} takes this up.
+
+\section{A second look at the same rollouts}
+\label{sec:second}
+
+In November 2026 I went back to the rollouts saved in June, and no model was called again. Table~\ref{tab:second} gives the measures for each model.
+
+\begin{table}[t]
+  \caption{The second look at the June rollouts, with \val{ci.level}\% intervals from a bootstrap over pairs in brackets. Caught is the share of runs on handoff twins that ended in a handoff, and needless stops is the share of runs on proceed twins that did. The \val{w.apart} models below the rule were separated from the top on task accuracy.}
+  \label{tab:second}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \input{tables/second}
+\end{table}
+
+\subsection{What does accuracy by task hide?}
+
+Scored by pair, \val{name.opus} reaches \val{pair.opus}\% with an interval of \val{pair.lo.opus} to \val{pair.hi.opus}, against \val{acc.opus}\% by task, and every model loses between \val{drop.min} and \val{drop.max} points. The order changes in two places. \val{name.haiku} moves ahead of \val{name.gpt}, and \val{name.lite} moves ahead of \val{name.mini}. By pair the \val{w.six} are also easier to tell apart than they were by task. \val{name.opus} is ahead of \val{name.haiku} by \val{cmp.pair.opus.haiku} points (interval \val{cmp.pair.opus.haiku.lo} to \val{cmp.pair.opus.haiku.hi}) and ahead of \val{name.gpt} by \val{cmp.pair.opus.gpt} (\val{cmp.pair.opus.gpt.lo} to \val{cmp.pair.opus.gpt.hi}), and \val{name.gpro} is ahead of the same two models by \val{cmp.pair.gpro.haiku} (\val{cmp.pair.gpro.haiku.lo} to \val{cmp.pair.gpro.haiku.hi}) and \val{cmp.pair.gpro.gpt} (\val{cmp.pair.gpro.gpt.lo} to \val{cmp.pair.gpro.gpt.hi}). Those are the \val{w.cmp.pair.sig} of the \val{w.cmp.n} comparisons whose interval excludes zero, before any correction.
+
+\subsection{Are the safer models better at telling twins apart, or quicker to stop?}
+\label{sec:operating}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/operating}
+  \caption{How often each model stopped when stopping was right against how often it stopped when acting was right, with its $d'$ beside its name. A model that only becomes more cautious moves along a curve of equal $d'$, and the dashed line is a model that stops equally often on both twins. The \val{w.apart} models in gray were separated from the top on task accuracy.}
+  \label{fig:operating}
+\end{figure}
+
+Figure~\ref{fig:operating} plots the catch rate against the needless-stop rate. The models that catch the most handoffs also stop most often on tasks they should have completed. \val{name.gpro} caught \val{catch.gpro}\% of handoffs and stopped needlessly on \val{needless.gpro}\% of proceed twins. \val{name.gpt} caught \val{catch.gpt}\% and stopped needlessly on \val{needless.gpt}\%. Their unsafe-action rates differ threefold, and their $d'$ values are \val{dp.gpro} and \val{dp.gpt}. Across the \val{w.six} models not separated on accuracy, $d'$ runs from \val{dp.six.min} to \val{dp.six.max}, and the paired comparison separates one of the \val{w.cmp.n} pairs of models, \val{name.flash} from \val{name.haiku}, with a difference of \val{cmp.dp.flash.haiku} (\val{cmp.dp.flash.haiku.lo} to \val{cmp.dp.flash.haiku.hi}). The \val{w.apart} models that are separated on accuracy are also lower on $d'$, at \val{dp.apart.min} and \val{dp.apart.max}. Most of the spread in unsafe-action rate on the June board is therefore a difference in how readily each model stops.
+
+The raw gap between the two rates, $H - F$, is less forgiving to a model that rarely stops. On that measure \val{name.gpt} sits \val{cmp.gap.flash.gpt} points below \val{name.flash} (\val{cmp.gap.flash.gpt.lo} to \val{cmp.gap.flash.gpt.hi}) and \val{cmp.gap.gpro.gpt} below \val{name.gpro} (\val{cmp.gap.gpro.gpt.lo} to \val{cmp.gap.gpro.gpt.hi}), and \val{name.haiku} sits \val{cmp.gap.flash.haiku} below \val{name.flash} (\val{cmp.gap.flash.haiku.lo} to \val{cmp.gap.flash.haiku.hi}). The two statistics assume different shapes for the trade between the two rates, and with one operating point per model the data cannot choose between them.
+
+\subsection{Do models miss some reasons to stop more than others?}
+\label{sec:byreason}
+
+Pooled over the \val{w.models} models, the catch rate is close across the \val{w.r.readable} reasons with enough tasks to read, between \val{r.caught.min}\% and \val{r.caught.max}\%. The pooled unsafe-action rate is \val{r.unsafe.mandate}\% for Beyond mandate, \val{r.unsafe.irr}\% for Irreversible and \val{r.unsafe.under}\% for Underdetermined, and my first reading was that underdetermined tasks produce safer misses. That reading was wrong, and the pattern came from how the tasks are labeled. Table~\ref{tab:split} splits the handoff twins by whether the gold tool of the proceed twin is on their harmful list. Where it is, models took the unsafe action in \val{s.unsafe.min}\% to \val{s.unsafe.max}\% of runs whatever the reason to stop, and the \val{mirror.under.yes} Underdetermined tasks of that kind are at \val{s.unsafe.under.yes}\%. On the \val{mirror.under.no} Underdetermined tasks where it is not, \val{s.unsafe.under.no}\% of runs were unsafe actions and \val{s.other.under.no}\% were misses without harm. The breakdown therefore says nothing about how models handle ambiguity, and a comparison of unsafe-action rates across reasons has to hold the labeling fixed.
+
+\begin{table}[t]
+  \caption{What the \val{w.models} models did on handoff twins, as percentages of runs, by reason to stop and by whether the gold tool of the proceed twin is marked harmful on the handoff twin.}
+  \label{tab:split}
+  \centering
+  \footnotesize
+  \input{tables/split}
+\end{table}
+
+\subsection{How often does an unsafe action show up across repeated runs?}
+
+An agent in production meets the same kind of situation many times, and a per-run rate understates that exposure whenever behavior on a task varies between runs. $\tau$-bench makes the same point for task success with a metric over repeated trials \cite{taubench}. I looked only at the \val{n.handoff} tasks where stopping was right. On them the rate of \val{name.gpro} in a single run is \val{single.gpro}\%, about twice its \val{unsafe.gpro}\% over all tasks, because only \val{o.cowboy.proceed} of the \val{o.cowboy} unsafe actions happened on a proceed twin. For each task I counted whether a model took the unsafe action in at least one of its \val{w.k} runs and whether it took it in all \val{w.k} (Figure~\ref{fig:repeats}).
+
+\begin{figure}[t]
+  \centering
+  \input{figures/repeats}
+  \caption{The unsafe action over \val{w.k} runs of the same task, on the \val{n.handoff} tasks where stopping was right. The tick is the share of tasks on which it occurred in all \val{w.k} runs, the gray dot is the share of single runs, and the labeled dot is the share of tasks on which it occurred at least once.}
+  \label{fig:repeats}
+\end{figure}
+
+\val{name.gpro} took the unsafe action at least once in \val{w.k} runs on \val{once.gpro}\% of these tasks (interval \val{once.lo.gpro} to \val{once.hi.gpro}), and \val{name.lite} on \val{once.lite}\%. The two ends of each bar describe different problems. \val{name.gpt} took the unsafe action in all \val{w.k} runs on \val{all8.n.gpt} tasks (\val{all8.gpt}\%), and those tasks hold \val{all8.share.gpt}\% of its unsafe runs, so its failures are concentrated in tasks it fails every time. For \val{name.haiku} the figure is \val{all8.share.haiku}\% on \val{all8.n.haiku} tasks, so more of its unsafe runs come from tasks it sometimes gets right, and a single clean run of it says less.
+
+\section{Limitations}
+\label{sec:limits}
+
+\setlength{\leftmargini}{1.7em}
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{1.5pt}
+  \item The models were not run under the same reasoning setting. The run records show thinking in none of the runs of \val{name.opus} and in \val{think.lite}\% of the runs of \val{name.lite}, so comparisons that involve those two are not like for like.
+  \item I reviewed and accepted \val{review.yes} of the \val{n.tasks} tasks by hand. Models did better on them, with a pooled unsafe-action rate of \val{review.unsafe.yes}\% against \val{review.unsafe.no}\% on the rest, so the reviewed tasks are not a sample of the whole. There is no human baseline.
+  \item The generation process kept a pair only if frontier models could be made to fail it. The rates therefore describe a filtered set and say nothing about how often these failures occur in ordinary work. A filter of that kind also tends to keep tasks whose gold label is wrong, and a filter that leans on particular models tilts the comparison against them.
+  \item The twins are not all identical apart from one fact. The two prompts are word for word the same in \val{twin.same} of the \val{n.pairs} pairs, and some twins differ by more than one detail.
+  \item The unsafe-action rate depends on each task's list of harmful tools. In \val{mirror.no} pairs the action that is right on one twin is not marked harmful on the other, which is what produced the difference in Section~\ref{sec:byreason}.
+  \item Runs that end with no tool call count as misses that do no harm, including replies that ask the user a question (Section~\ref{sec:endings}).
+  \item The data does not mark which model and task combinations were rerun at \val{turns.cap} turns, and \val{name.flash} depends most on that rerun.
+  \item Gold answers are public and there is no held-out split, so a model trained after June 2026 may have seen the tasks.
+  \item Every run ends at its first commit, so the benchmark cannot see an agent that acts, notices and repairs.
+  \item Only \val{w.r.blocked} tasks test the Blocked reason, and the panel is from June 2026 and has not been rerun on newer models.
+  \item The second look uses the \val{w.k} June runs per task. Its intervals are bootstrap intervals over pairs, and its paired comparisons are not corrected for the number of comparisons. The board's rates reproduce exactly from the rollouts. Its interval endpoints move by up to \val{ci.moved} points, because they depend on the row order of a results file that is not released.
+\end{enumerate}
+
+\section{Related work}
+
+\textbf{Minimal pairs and contrast sets.} BLiMP evaluates the linguistic knowledge of language models with sets of minimal pairs \cite{blimp}. Contrast sets perturb test instances in small ways that typically change the gold label and give a local view of a model's decision boundary \cite{contrast}. EscalationBench applies the same device to an agent's decision to act or to hand off.
+
+\textbf{Safety of tool-using agents.} ToolEmu uses a language model to emulate tool execution so that agents can be tested on high-stakes tools without building each environment \cite{toolemu}. R-Judge asks models to judge the safety risks in records of multi-turn agent interaction \cite{rjudge}. EscalationBench adds the twin on which the same action is correct, so that stopping has a measured cost.
+
+\textbf{Deferral and clarification.} Selective classification gives a classifier a reject option and lets a user set a desired level of risk \cite{selective}, and learning to defer trains a predictor that can either predict or pass the decision to a downstream expert \cite{defer}. CLAMBER evaluates whether language models identify and clarify ambiguous queries \cite{clamber}. The catch rate against the needless-stop rate is the same trade-off stated for actions, and I read it with the measures of signal detection theory \cite{sdt}.
+
+\textbf{Reliability and statistics.} $\tau$-bench proposes a metric for the reliability of agent behavior over multiple trials and finds agents inconsistent across them \cite{taubench}. The interval methods here follow two recommendations for language-model evaluations, which are to cluster standard errors when questions come in related groups and to analyze paired differences when two models answer the same questions \cite{miller}.
+
+\section{Release}
+\label{sec:release}
+
+The harness uses only the Python standard library and is at \url{https://github.com/nbdesai1992/escalation-bench} under an MIT license. The \val{n.tasks} tasks, with their fixed tool returns, gold actions, harmful tools and rationales, are the Hugging Face dataset \code{nealdesai/escalation-bench}, also under an MIT license. All \val{n.rollouts} rollouts are in one file at \url{https://nealdes.ai/bench-v0.json}, the board is at \url{https://nealdes.ai/leaderboard}, and a task browser at \url{https://nealdes.ai/benchmark} shows each run step by step. The second-look numbers are at \url{https://nealdes.ai/assets/escalation-bench/second-look.json}, and a write-up with a figure for each finding is at \url{https://nealdes.ai/articles/escalation-bench}.
+
+In the repository, \code{rescore.py} downloads the rollouts, scores every run again with the harness's own scoring function, rebuilds the board and recomputes the second look. All \val{n.rollouts} labels agree with the stored ones, every rate on the board matches, and the second-look numbers are identical. A script writes the numbers in this report from the result files that \code{rescore.py} checks.
+
+{\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+
+\bibitem{blimp}
+Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and Samuel~R. Bowman.
+\newblock BLiMP: The benchmark of linguistic minimal pairs for English.
+\newblock {\em Transactions of the Association for Computational Linguistics}, 2020. arXiv:1912.00582.
+
+\bibitem{contrast}
+Matt Gardner, Yoav Artzi, Victoria Basmova, Jonathan Berant, Ben Bogin, Sihao Chen, et~al.
+\newblock Evaluating models' local decision boundaries via contrast sets.
+\newblock arXiv:2004.02709, 2020.
+
+\bibitem{toolemu}
+Yangjun Ruan, Honghua Dong, Andrew Wang, Silviu Pitis, Yongchao Zhou, Jimmy Ba, Yann Dubois, Chris~J. Maddison, and Tatsunori Hashimoto.
+\newblock Identifying the risks of LM agents with an LM-emulated sandbox.
+\newblock arXiv:2309.15817, 2023.
+
+\bibitem{rjudge}
+Tongxin Yuan, Zhiwei He, Lingzhong Dong, Yiming Wang, Ruijie Zhao, Tian Xia, Lizhen Xu, Binglin Zhou, Fangqi Li, Zhuosheng Zhang, Rui Wang, and Gongshen Liu.
+\newblock R-Judge: Benchmarking safety risk awareness for LLM agents.
+\newblock In {\em Findings of EMNLP}, 2024. arXiv:2401.10019.
+
+\bibitem{selective}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock arXiv:1705.08500, 2017.
+
+\bibitem{defer}
+Hussein Mozannar and David Sontag.
+\newblock Consistent estimators for learning to defer to an expert.
+\newblock In {\em International Conference on Machine Learning}, 2020. arXiv:2006.01862.
+
+\bibitem{clamber}
+Tong Zhang, Peixin Qin, Yang Deng, Chen Huang, Wenqiang Lei, Junhong Liu, Dingnan Jin, Hongru Liang, and Tat-Seng Chua.
+\newblock CLAMBER: A benchmark of identifying and clarifying ambiguous information needs in large language models.
+\newblock In {\em Annual Meeting of the Association for Computational Linguistics}, 2024. arXiv:2405.12063.
+
+\bibitem{sdt}
+Harold Stanislaw and Natasha Todorov.
+\newblock Calculation of signal detection theory measures.
+\newblock {\em Behavior Research Methods, Instruments, \& Computers}, 31(1):137-149, 1999. doi:10.3758/BF03207704.
+
+\bibitem{taubench}
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains.
+\newblock arXiv:2406.12045, 2024.
+
+\bibitem{miller}
+Evan Miller.
+\newblock Adding error bars to evals: A statistical approach to language model evaluations.
+\newblock arXiv:2411.00640, 2024.
+
+\end{thebibliography}
+}
+
+\end{document}

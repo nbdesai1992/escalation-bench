@@ -6,7 +6,7 @@ Dates are the days the changes were made. The benchmark's tasks and the June 202
 
 This revision brings the repository in line with the corrected write-up at https://nealdes.ai/articles/escalation-bench and adds a way to check every published number without calling a model.
 
-The Hugging Face dataset `nealdesai/escalation-bench` was updated the same day. Its page now states the corrected results, and it holds the 15,360 rollouts as a table with one row per run (`rollouts.jsonl`), a copy of `bench-v0.json`, the board and the second-look numbers. The task file there is unchanged.
+The Hugging Face dataset `nealdesai/escalation-bench` was updated the same day. Its page now states the corrected results, and it holds the 15,360 rollouts as a table with one row per run (`rollouts.parquet`), a copy of `bench-v0.json`, the board and the second-look numbers. The task file there is unchanged.
 
 ### What it adds
 

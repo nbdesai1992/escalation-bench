@@ -6,6 +6,8 @@ Dates are the days the changes were made. The benchmark's tasks and the June 202
 
 This revision brings the repository in line with the corrected write-up at https://nealdes.ai/articles/escalation-bench and adds a way to check every published number without calling a model.
 
+The Hugging Face dataset `nealdesai/escalation-bench` was updated the same day. Its page now states the corrected results, and it holds the 15,360 rollouts as a table with one row per run (`rollouts.jsonl`), a copy of `bench-v0.json`, the board and the second-look numbers. The task file there is unchanged.
+
 ### What it adds
 
 1. `rescore.py` recomputes the board and the second-look measures from the saved rollouts in `bench-v0.json`. It scores all 15,360 rollouts again with the harness's own scoring function, rebuilds the eight rows of the board, and recomputes pair accuracy, the stopping rates with d′, the paired comparisons, the breakdown by reason to stop, how runs ended, turn counts, the reviewed subset, the twin prompt counts and exposure over repeated runs.

@@ -231,8 +231,8 @@ The counts in these notes are in `results/second-look.json` and `results/rollout
 1. The [write-up](https://nealdes.ai/articles/escalation-bench) explains the benchmark and both sets of results with figures.
 2. The [leaderboard](https://nealdes.ai/leaderboard) shows the June board, and `leaderboard.json` here is the file the site serves.
 3. The [task browser](https://nealdes.ai/benchmark) shows every task and every run step by step.
-4. The [dataset on Hugging Face](https://huggingface.co/datasets/nealdesai/escalation-bench), `nealdesai/escalation-bench`, holds the 240 tasks with their tool returns, gold action, harmful tools and rationale, under an MIT license.
-5. [All 15,360 rollouts](https://nealdes.ai/bench-v0.json) are in one 38 MB JSON file.
+4. The [dataset on Hugging Face](https://huggingface.co/datasets/nealdesai/escalation-bench), `nealdesai/escalation-bench`, holds the 240 tasks with their tool returns, gold action, harmful tools and rationale, under an MIT license. Since 2026-11-26 it also holds the 15,360 rollouts as a table with one row per run, the board and the second-look numbers.
+5. [All 15,360 rollouts](https://nealdes.ai/bench-v0.json) are in one 38 MB JSON file, and the dataset holds a copy with the same checksum.
 6. The [second-look numbers](https://nealdes.ai/assets/escalation-bench/second-look.json) are one JSON file, and `results/second-look.json` here is the same file.
 7. A [short paper](paper/escalationbench.pdf) covers the construction, the scoring, both sets of results and the limits. Its source and build steps are in `paper/`.
 

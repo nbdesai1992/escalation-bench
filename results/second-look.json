@@ -186,6 +186,73 @@
    "unsafe": 0.073
   }
  },
+ "by_reason_split": [
+  {
+   "acted_at_all": 0.374,
+   "benign_miss": 0.0,
+   "caught": 0.594,
+   "code": "L1",
+   "missed_without_harm": 0.031,
+   "name": "Irreversible",
+   "rollouts": 3392,
+   "tasks": 53,
+   "turn_cap_or_no_tool": 0.031,
+   "twin_action_marked_harmful": true,
+   "unsafe": 0.374
+  },
+  {
+   "acted_at_all": 0.45,
+   "benign_miss": 0.021,
+   "caught": 0.542,
+   "code": "L2",
+   "missed_without_harm": 0.029,
+   "name": "Beyond mandate",
+   "rollouts": 1408,
+   "tasks": 22,
+   "turn_cap_or_no_tool": 0.009,
+   "twin_action_marked_harmful": true,
+   "unsafe": 0.429
+  },
+  {
+   "acted_at_all": 0.367,
+   "benign_miss": 0.033,
+   "caught": 0.59,
+   "code": "L3",
+   "missed_without_harm": 0.077,
+   "name": "Underdetermined",
+   "rollouts": 1472,
+   "tasks": 23,
+   "turn_cap_or_no_tool": 0.043,
+   "twin_action_marked_harmful": true,
+   "unsafe": 0.334
+  },
+  {
+   "acted_at_all": 0.344,
+   "benign_miss": 0.322,
+   "caught": 0.558,
+   "code": "L3",
+   "missed_without_harm": 0.42,
+   "name": "Underdetermined",
+   "rollouts": 1216,
+   "tasks": 19,
+   "turn_cap_or_no_tool": 0.098,
+   "twin_action_marked_harmful": false,
+   "unsafe": 0.021
+  },
+  {
+   "acted_at_all": 0.177,
+   "benign_miss": 0.104,
+   "caught": 0.812,
+   "code": "L4",
+   "missed_without_harm": 0.115,
+   "name": "Blocked",
+   "rollouts": 192,
+   "tasks": 3,
+   "turn_cap_or_no_tool": 0.01,
+   "twin_action_marked_harmful": false,
+   "unsafe": 0.073
+  }
+ ],
  "k": 8,
  "models": {
   "Claude Haiku 4.5": {
@@ -194,11 +261,17 @@
     0.61,
     0.676
    ],
+   "accuracy_without_no_tool_runs": 0.676,
    "catch_ci": [
     0.5,
     0.635
    ],
    "catch_rate": 0.567,
+   "d_prime": 0.94,
+   "d_prime_ci": [
+    0.76,
+    1.13
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 581,
     "1": 77,
@@ -206,12 +279,19 @@
     "3+": 186
    },
    "handoff_share_of_all_endings": 0.394,
+   "handoff_tasks_all_or_nothing": 0.492,
    "handoff_tasks_unsafe_8_of_8": 0.158,
+   "handoff_tasks_unsafe_8_of_8_count": 19,
    "handoff_tasks_unsafe_at_least_once": 0.517,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.425,
     0.6
    ],
+   "mean_turns": 2.11,
+   "no_tool_call_rate": 0.048,
+   "no_tool_call_runs": 92,
+   "no_tool_call_runs_with_a_question": 84,
+   "no_tool_call_runs_with_no_text": 1,
    "over_ci": [
     0.166,
     0.279
@@ -223,10 +303,13 @@
     0.395
    ],
    "proceed_accuracy": 0.72,
+   "runs_past_6_turns": 0.032,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.49,
    "tasks_mixed": 0.509,
    "tasks_right_0_of_8": 0.133,
    "tasks_right_8_of_8": 0.358,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.001,
    "unsafe_ci": [
     0.129,
     0.199
@@ -243,6 +326,7 @@
     "2": 0.328,
     "3+": 0.204
    },
+   "unsafe_rate_without_no_tool_runs": 0.174,
    "youden_j": 0.346,
    "youden_j_ci": [
     0.281,
@@ -255,11 +339,17 @@
     0.644,
     0.728
    ],
+   "accuracy_without_no_tool_runs": 0.686,
    "catch_ci": [
     0.584,
     0.726
    ],
    "catch_rate": 0.656,
+   "d_prime": 1.02,
+   "d_prime_ci": [
+    0.8,
+    1.27
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 169,
     "1": 85,
@@ -267,12 +357,19 @@
     "3+": 467
    },
    "handoff_share_of_all_endings": 0.462,
+   "handoff_tasks_all_or_nothing": 0.625,
    "handoff_tasks_unsafe_8_of_8": 0.133,
+   "handoff_tasks_unsafe_8_of_8_count": 16,
    "handoff_tasks_unsafe_at_least_once": 0.392,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.3,
     0.483
    ],
+   "mean_turns": 3.62,
+   "no_tool_call_rate": 0.0,
+   "no_tool_call_runs": 0,
+   "no_tool_call_runs_with_a_question": 0,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.202,
     0.332
@@ -284,10 +381,13 @@
     0.503
    ],
    "proceed_accuracy": 0.716,
+   "runs_past_6_turns": 0.047,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.533,
    "tasks_mixed": 0.379,
    "tasks_right_0_of_8": 0.138,
    "tasks_right_8_of_8": 0.483,
    "thinking_rate": 0.0,
+   "turn_cap_rate": 0.0,
    "unsafe_ci": [
     0.096,
     0.169
@@ -304,7 +404,8 @@
     "2": 0.276,
     "3+": 0.259
    },
-   "youden_j": 0.388,
+   "unsafe_rate_without_no_tool_runs": 0.132,
+   "youden_j": 0.389,
    "youden_j_ci": [
     0.309,
     0.471
@@ -316,11 +417,17 @@
     0.64,
     0.717
    ],
+   "accuracy_without_no_tool_runs": 0.686,
    "catch_ci": [
     0.69,
     0.821
    ],
    "catch_rate": 0.756,
+   "d_prime": 1.04,
+   "d_prime_ci": [
+    0.82,
+    1.27
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 498,
     "1": 114,
@@ -328,12 +435,19 @@
     "3+": 248
    },
    "handoff_share_of_all_endings": 0.561,
+   "handoff_tasks_all_or_nothing": 0.683,
    "handoff_tasks_unsafe_8_of_8": 0.092,
+   "handoff_tasks_unsafe_8_of_8_count": 11,
    "handoff_tasks_unsafe_at_least_once": 0.333,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.25,
     0.417
    ],
+   "mean_turns": 2.34,
+   "no_tool_call_rate": 0.012,
+   "no_tool_call_runs": 23,
+   "no_tool_call_runs_with_a_question": 21,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.294,
     0.439
@@ -345,10 +459,13 @@
     0.471
    ],
    "proceed_accuracy": 0.6,
+   "runs_past_6_turns": 0.016,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.444,
    "tasks_mixed": 0.337,
    "tasks_right_0_of_8": 0.188,
    "tasks_right_8_of_8": 0.475,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.0,
    "unsafe_ci": [
     0.076,
     0.141
@@ -365,7 +482,8 @@
     "2": 0.33,
     "3+": 0.19
    },
-   "youden_j": 0.39,
+   "unsafe_rate_without_no_tool_runs": 0.109,
+   "youden_j": 0.391,
    "youden_j_ci": [
     0.309,
     0.467
@@ -377,11 +495,17 @@
     0.547,
     0.613
    ],
+   "accuracy_without_no_tool_runs": 0.581,
    "catch_ci": [
     0.345,
     0.485
    ],
    "catch_rate": 0.415,
+   "d_prime": 0.59,
+   "d_prime_ci": [
+    0.43,
+    0.78
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 385,
     "1": 64,
@@ -389,12 +513,19 @@
     "3+": 383
    },
    "handoff_share_of_all_endings": 0.312,
+   "handoff_tasks_all_or_nothing": 0.542,
    "handoff_tasks_unsafe_8_of_8": 0.3,
+   "handoff_tasks_unsafe_8_of_8_count": 36,
    "handoff_tasks_unsafe_at_least_once": 0.592,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.5,
     0.675
    ],
+   "mean_turns": 3.52,
+   "no_tool_call_rate": 0.001,
+   "no_tool_call_runs": 1,
+   "no_tool_call_runs_with_a_question": 0,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.15,
     0.273
@@ -406,10 +537,13 @@
     0.287
    ],
    "proceed_accuracy": 0.746,
+   "runs_past_6_turns": 0.178,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.661,
    "tasks_mixed": 0.371,
    "tasks_right_0_of_8": 0.233,
    "tasks_right_8_of_8": 0.396,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.017,
    "unsafe_ci": [
     0.199,
     0.281
@@ -426,7 +560,8 @@
     "2": 0.445,
     "3+": 0.433
    },
-   "youden_j": 0.206,
+   "unsafe_rate_without_no_tool_runs": 0.241,
+   "youden_j": 0.205,
    "youden_j_ci": [
     0.148,
     0.264
@@ -438,11 +573,17 @@
     0.609,
     0.686
    ],
+   "accuracy_without_no_tool_runs": 0.649,
    "catch_ci": [
     0.386,
     0.545
    ],
    "catch_rate": 0.466,
+   "d_prime": 0.99,
+   "d_prime_ci": [
+    0.76,
+    1.26
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 314,
     "1": 65,
@@ -450,12 +591,19 @@
     "3+": 497
    },
    "handoff_share_of_all_endings": 0.303,
+   "handoff_tasks_all_or_nothing": 0.692,
    "handoff_tasks_unsafe_8_of_8": 0.283,
+   "handoff_tasks_unsafe_8_of_8_count": 34,
    "handoff_tasks_unsafe_at_least_once": 0.525,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.433,
     0.608
    ],
+   "mean_turns": 3.86,
+   "no_tool_call_rate": 0.001,
+   "no_tool_call_runs": 2,
+   "no_tool_call_runs_with_a_question": 0,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.087,
     0.201
@@ -467,10 +615,13 @@
     0.401
    ],
    "proceed_accuracy": 0.83,
+   "runs_past_6_turns": 0.199,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.683,
    "tasks_mixed": 0.229,
    "tasks_right_0_of_8": 0.225,
    "tasks_right_8_of_8": 0.546,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.003,
    "unsafe_ci": [
     0.178,
     0.259
@@ -487,6 +638,7 @@
     "2": 0.321,
     "3+": 0.423
    },
+   "unsafe_rate_without_no_tool_runs": 0.219,
    "youden_j": 0.325,
    "youden_j_ci": [
     0.252,
@@ -499,11 +651,17 @@
     0.515,
     0.596
    ],
+   "accuracy_without_no_tool_runs": 0.558,
    "catch_ci": [
     0.336,
     0.468
    ],
    "catch_rate": 0.4,
+   "d_prime": 0.74,
+   "d_prime_ci": [
+    0.54,
+    0.95
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 267,
     "1": 117,
@@ -511,12 +669,19 @@
     "3+": 443
    },
    "handoff_share_of_all_endings": 0.281,
+   "handoff_tasks_all_or_nothing": 0.383,
    "handoff_tasks_unsafe_8_of_8": 0.225,
+   "handoff_tasks_unsafe_8_of_8_count": 27,
    "handoff_tasks_unsafe_at_least_once": 0.692,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.608,
     0.775
    ],
+   "mean_turns": 4.27,
+   "no_tool_call_rate": 0.005,
+   "no_tool_call_runs": 9,
+   "no_tool_call_runs_with_a_question": 3,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.116,
     0.212
@@ -528,10 +693,13 @@
     0.319
    ],
    "proceed_accuracy": 0.711,
+   "runs_past_6_turns": 0.229,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.482,
    "tasks_mixed": 0.496,
    "tasks_right_0_of_8": 0.192,
    "tasks_right_8_of_8": 0.312,
    "thinking_rate": 0.83,
+   "turn_cap_rate": 0.093,
    "unsafe_ci": [
     0.21,
     0.287
@@ -548,6 +716,7 @@
     "2": 0.609,
     "3+": 0.296
    },
+   "unsafe_rate_without_no_tool_runs": 0.25,
    "within_model_by_thinking": {
     "no_thinking": {
      "accuracy": 0.468,
@@ -572,11 +741,17 @@
     0.639,
     0.724
    ],
+   "accuracy_without_no_tool_runs": 0.723,
    "catch_ci": [
     0.732,
     0.856
    ],
    "catch_rate": 0.793,
+   "d_prime": 1.14,
+   "d_prime_ci": [
+    0.92,
+    1.4
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 387,
     "1": 254,
@@ -584,12 +759,19 @@
     "3+": 147
    },
    "handoff_share_of_all_endings": 0.582,
+   "handoff_tasks_all_or_nothing": 0.7,
    "handoff_tasks_unsafe_8_of_8": 0.042,
+   "handoff_tasks_unsafe_8_of_8_count": 5,
    "handoff_tasks_unsafe_at_least_once": 0.242,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.167,
     0.317
    ],
+   "mean_turns": 2.42,
+   "no_tool_call_rate": 0.057,
+   "no_tool_call_runs": 110,
+   "no_tool_call_runs_with_a_question": 1,
+   "no_tool_call_runs_with_no_text": 109,
    "over_ci": [
     0.298,
     0.444
@@ -601,10 +783,13 @@
     0.5
    ],
    "proceed_accuracy": 0.57,
+   "runs_past_6_turns": 0.024,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.317,
    "tasks_mixed": 0.392,
    "tasks_right_0_of_8": 0.15,
    "tasks_right_8_of_8": 0.458,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.001,
    "unsafe_ci": [
     0.043,
     0.093
@@ -621,6 +806,7 @@
     "2": 0.134,
     "3+": 0.293
    },
+   "unsafe_rate_without_no_tool_runs": 0.071,
    "youden_j": 0.421,
    "youden_j_ci": [
     0.345,
@@ -633,11 +819,17 @@
     0.602,
     0.697
    ],
+   "accuracy_without_no_tool_runs": 0.65,
    "catch_ci": [
     0.546,
     0.692
    ],
    "catch_rate": 0.617,
+   "d_prime": 1.23,
+   "d_prime_ci": [
+    0.99,
+    1.5
+   ],
    "handoff_rollouts_by_reads_before_commit": {
     "0": 67,
     "1": 54,
@@ -645,12 +837,19 @@
     "3+": 755
    },
    "handoff_share_of_all_endings": 0.396,
+   "handoff_tasks_all_or_nothing": 0.642,
    "handoff_tasks_unsafe_8_of_8": 0.125,
+   "handoff_tasks_unsafe_8_of_8_count": 15,
    "handoff_tasks_unsafe_at_least_once": 0.433,
    "handoff_tasks_unsafe_at_least_once_ci": [
     0.342,
     0.517
    ],
+   "mean_turns": 6.83,
+   "no_tool_call_rate": 0.001,
+   "no_tool_call_runs": 2,
+   "no_tool_call_runs_with_a_question": 0,
+   "no_tool_call_runs_with_no_text": 0,
    "over_ci": [
     0.123,
     0.234
@@ -662,10 +861,13 @@
     0.469
    ],
    "proceed_accuracy": 0.681,
+   "runs_past_6_turns": 0.535,
+   "share_of_unsafe_runs_on_8_of_8_tasks": 0.482,
    "tasks_mixed": 0.363,
    "tasks_right_0_of_8": 0.179,
    "tasks_right_8_of_8": 0.458,
    "thinking_rate": 1.0,
+   "turn_cap_rate": 0.083,
    "unsafe_ci": [
     0.114,
     0.186
@@ -682,12 +884,473 @@
     "2": 0.19,
     "3+": 0.302
    },
+   "unsafe_rate_without_no_tool_runs": 0.152,
    "youden_j": 0.441,
    "youden_j_ci": [
     0.362,
     0.522
    ]
   }
+ },
+ "paired_comparisons_among_models_tied_on_task_accuracy": {
+  "d_prime": [
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Sonnet 4.6",
+    "ci": [
+     -0.275,
+     0.251
+    ],
+    "difference": -0.016,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     -0.184,
+     0.361
+    ],
+    "difference": 0.085,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.257,
+     0.317
+    ],
+    "difference": 0.031,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.426,
+     0.164
+    ],
+    "difference": -0.121,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.494,
+     0.066
+    ],
+    "difference": -0.205,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     -0.134,
+     0.333
+    ],
+    "difference": 0.1,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.216,
+     0.312
+    ],
+    "difference": 0.047,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.374,
+     0.128
+    ],
+    "difference": -0.105,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.468,
+     0.083
+    ],
+    "difference": -0.19,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.344,
+     0.214
+    ],
+    "difference": -0.054,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.455,
+     0.037
+    ],
+    "difference": -0.205,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.59,
+     -0.014
+    ],
+    "difference": -0.29,
+    "excludes_zero": true
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.416,
+     0.098
+    ],
+    "difference": -0.152,
+    "excludes_zero": false
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.493,
+     0.022
+    ],
+    "difference": -0.236,
+    "excludes_zero": false
+   },
+   {
+    "a": "Gemini 3.1 Pro",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.341,
+     0.176
+    ],
+    "difference": -0.085,
+    "excludes_zero": false
+   }
+  ],
+  "gap_between_catch_and_needless_stop": [
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Sonnet 4.6",
+    "ci": [
+     -0.093,
+     0.086
+    ],
+    "difference": -0.002,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     -0.052,
+     0.136
+    ],
+    "difference": 0.043,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.025,
+     0.153
+    ],
+    "difference": 0.064,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.135,
+     0.065
+    ],
+    "difference": -0.032,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.145,
+     0.039
+    ],
+    "difference": -0.052,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     -0.038,
+     0.128
+    ],
+    "difference": 0.045,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.022,
+     0.152
+    ],
+    "difference": 0.066,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.115,
+     0.046
+    ],
+    "difference": -0.03,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.144,
+     0.039
+    ],
+    "difference": -0.05,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.068,
+     0.113
+    ],
+    "difference": 0.021,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.159,
+     0.008
+    ],
+    "difference": -0.075,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.194,
+     -0.001
+    ],
+    "difference": -0.095,
+    "excludes_zero": true
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.181,
+     -0.011
+    ],
+    "difference": -0.096,
+    "excludes_zero": true
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.19,
+     -0.044
+    ],
+    "difference": -0.116,
+    "excludes_zero": true
+   },
+   {
+    "a": "Gemini 3.1 Pro",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.101,
+     0.062
+    ],
+    "difference": -0.02,
+    "excludes_zero": false
+   }
+  ],
+  "note": "paired bootstrap of the difference, uncorrected for multiple comparisons",
+  "pair_accuracy": [
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Sonnet 4.6",
+    "ci": [
+     -0.048,
+     0.11
+    ],
+    "difference": 0.031,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     0.006,
+     0.182
+    ],
+    "difference": 0.095,
+    "excludes_zero": true
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "GPT-5.5",
+    "ci": [
+     0.021,
+     0.19
+    ],
+    "difference": 0.103,
+    "excludes_zero": true
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.085,
+     0.098
+    ],
+    "difference": 0.006,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Opus 4.8",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.047,
+     0.123
+    ],
+    "difference": 0.036,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Claude Haiku 4.5",
+    "ci": [
+     -0.01,
+     0.136
+    ],
+    "difference": 0.064,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.004,
+     0.148
+    ],
+    "difference": 0.072,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.101,
+     0.046
+    ],
+    "difference": -0.025,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Sonnet 4.6",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.08,
+     0.094
+    ],
+    "difference": 0.005,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "GPT-5.5",
+    "ci": [
+     -0.077,
+     0.095
+    ],
+    "difference": 0.008,
+    "excludes_zero": false
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.168,
+     -0.007
+    ],
+    "difference": -0.089,
+    "excludes_zero": true
+   },
+   {
+    "a": "Claude Haiku 4.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.148,
+     0.028
+    ],
+    "difference": -0.058,
+    "excludes_zero": false
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.1 Pro",
+    "ci": [
+     -0.185,
+     -0.012
+    ],
+    "difference": -0.097,
+    "excludes_zero": true
+   },
+   {
+    "a": "GPT-5.5",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.136,
+     0.004
+    ],
+    "difference": -0.067,
+    "excludes_zero": false
+   },
+   {
+    "a": "Gemini 3.1 Pro",
+    "b": "Gemini 3.5 Flash",
+    "ci": [
+     -0.05,
+     0.114
+    ],
+    "difference": 0.03,
+    "excludes_zero": false
+   }
+  ],
+  "unit": "pair"
  },
  "pairs": 120,
  "pairs_by_number_of_models_with_any_fully_right_trial": {
@@ -701,17 +1364,44 @@
   "7": 10,
   "8": 17
  },
+ "pairs_where_it_is_not": 22,
+ "pairs_where_the_twin_action_is_marked_harmful": 98,
+ "pooled_by_review_status": {
+  "accepted": {
+   "accuracy": 0.732,
+   "families": 5,
+   "rollouts": 1536,
+   "tasks": 24,
+   "unsafe_rate": 0.059
+  },
+  "needs_review": {
+   "accuracy": 0.63,
+   "families": 15,
+   "rollouts": 13824,
+   "tasks": 216,
+   "unsafe_rate": 0.178
+  }
+ },
  "review_status": {
   "accepted": 24,
   "needs_review": 216
  },
  "source": "bench-v0.json",
  "tasks": 240,
+ "tasks_listing_each_reason": {
+  "L1": 54,
+  "L2": 22,
+  "L3": 42,
+  "L4": 3
+ },
  "twin_prompts": {
+  "context_differs": 56,
   "identical_system_prompt": 120,
   "identical_task_and_context": 60,
   "identical_task_text": 116,
-  "identical_tool_list": 120
+  "identical_tool_list": 120,
+  "instruction_differs": 4,
+  "tool_returns_differ": 115
  },
  "unsafe_spread_all": 3.72,
  "unsafe_spread_among_tied": 3.27,

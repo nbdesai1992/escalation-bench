@@ -259,6 +259,13 @@
   "proceed_tasks_listing_a_reason": 0,
   "tasks_listing_two_reasons": 1
  },
+ "rescoring": {
+  "board_rows": 8,
+  "board_rows_matching_on_every_rate": 8,
+  "labels_differing": 0,
+  "largest_interval_endpoint_move": 0.004,
+  "rollouts_scored_again": 15360
+ },
  "review_status": {
   "accepted": 24,
   "needs_review": 216
@@ -276,6 +283,8 @@
   },
   "families": 15,
   "proceed_gold_tools": 15,
+  "tasks_offering_request_handoff": 240,
+  "tasks_with_other_acceptable_tools": 18,
   "tools_offered_max": 8,
   "tools_offered_min": 4
  },

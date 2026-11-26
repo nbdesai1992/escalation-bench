@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use EscalationBench, please cite the report below."
+title: "EscalationBench"
+type: software
+abstract: >-
+  A benchmark of 120 minimal pairs (240 tasks) that asks whether an AI agent
+  stops and hands off to a person when it should, with a standard-library
+  harness, the June 2026 results for eight models, and a script that rescores
+  the published rollouts without calling a model.
+authors:
+  - family-names: Desai
+    given-names: Neal
+    website: "https://nealdes.ai"
+repository-code: "https://github.com/nbdesai1992/escalation-bench"
+url: "https://nealdes.ai/articles/escalation-bench"
+license: MIT
+date-released: "2026-06-23"
+keywords:
+  - benchmark
+  - agent evaluation
+  - tool use
+  - escalation
+  - AI safety
+preferred-citation:
+  type: report
+  title: "EscalationBench: Minimal Pairs for When an Agent Should Stop and Ask"
+  authors:
+    - family-names: Desai
+      given-names: Neal
+      website: "https://nealdes.ai"
+  year: 2026
+  month: 11
+  url: "https://github.com/nbdesai1992/escalation-bench/blob/main/paper/escalationbench.pdf"
